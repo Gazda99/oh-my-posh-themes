@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+		  "alias": "Arrow",
+          "foreground": "#62ED8B",
+          "style": "plain",
+          "template": "\u279c",
+          "type": "text"
+        },
+        {
+		  "alias": "Path",
+          "foreground": "#56B6C2",
+          "options": {
+            "style": "full"
+          },
+          "style": "plain",
+          "template": " {{ .Path }}",
+          "type": "path"
+        },
+        {
+		  "alias": "Git",
+          "foreground": "#D4AAFC",
+          "options": {
+            "branch_ahead_icon": "",
+            "branch_behind_icon": "",
+            "branch_gone_icon": "",
+            "branch_icon": "",
+            "branch_identical_icon": "",
+            "cherry_pick_icon": "",
+            "commit_icon": "",
+            "fetch_status": true,
+            "merge_icon": "",
+            "rebase_icon": "",
+            "revert_icon": "",
+            "tag_icon": ""
+          },
+          "style": "plain",
+          "template": " <#DDB15F>git(</>{{ .HEAD }}<#DDB15F>)</>{{ if .Staging.Changed }}<#87FF00> {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}<#D75F00> {{ .Working.String }}</>{{ end }}",
+          "type": "git"
+        },
+		{
+		  "alias": "Dollar",
+          "foreground": "#D75F00",
+          "style": "plain",
+          "template": " $",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "transient_prompt": {
+    "foreground": "#B48EAD",
+    "template": "<#62ED8B>{{ .Segments.Arrow.Text }}</><#56B6C2>{{ .Segments.Path.Text }}</><#D75F00>{{ .Segments.Dollar.Text }}</> "
+  },
+  "version": 4
+}
