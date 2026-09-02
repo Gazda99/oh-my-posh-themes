@@ -43,6 +43,15 @@
           "type": "git"
         },
 		{
+          "background": "#A84C00",
+          "foreground": "#ffffff",
+          "leading_diamond": "<transparent,background>\ue0b0</>",
+          "style": "diamond",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "python"
+        },
+		{
 		  "alias": "Dollar",
           "foreground": "#D75F00",
           "style": "plain",
